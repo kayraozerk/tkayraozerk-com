@@ -87,7 +87,8 @@
         <h3 data-i18n="contact.formH3">Mesaj Gönder</h3>
       </div>
 
-      <form id="contact-form">
+      <form id="contact-form" style="scroll-margin-top:7rem">
+        <p hidden id="clinic-guide" data-i18n="services.guidance" style="margin-bottom:1.25rem;line-height:1.6">Kliniğinizin adını, branşınızı ve istediğiniz içerik sayısını yazın. Hasta bilgisi paylaşmayın.</p>
         <div class="form-grid">
           <div class="form-group">
             <label for="f-name" data-i18n="contact.fName">İsmin</label>
@@ -135,7 +136,7 @@
   <span data-i18n="footer.location">İstanbul, Türkiye</span>
 </footer>
 
-<script src="translations.js"></script>
+<script src="translations.js?v=261213"></script>
 <script src="app.js"></script>
 
 <script>
@@ -152,6 +153,11 @@
     const fbIcon   = document.getElementById('feedback-icon');
     const fbText   = document.getElementById('feedback-text');
     const form     = document.getElementById('contact-form');
+    if (new URLSearchParams(location.search).get('service') === 'clinic') {
+      document.getElementById('clinic-guide').hidden = false;
+      const field = document.getElementById('f-subject');
+      if (!field.value) field.value = 'Instagram / Reels · Klinik içerik teklifi';
+    }
     const btn      = document.getElementById('submit-btn');
 
     const t = (key) => {
