@@ -91,13 +91,13 @@
         <p hidden id="clinic-guide" data-i18n="services.guidance" style="margin-bottom:1.25rem;line-height:1.6">Kliniğinizin adını, branşınızı ve istediğiniz içerik sayısını yazın. Hasta bilgisi paylaşmayın.</p>
         <div class="form-grid">
           <div class="form-group">
-            <label for="f-name" data-i18n="contact.fName">İsmin</label>
-            <input type="text" id="f-name" required
+            <label for="f-name" data-i18n="contact.fName">Ad Soyad *</label>
+            <input type="text" id="f-name" autocomplete="name" maxlength="120" required
                    data-i18n-attr="placeholder:contact.fNamePh">
           </div>
           <div class="form-group">
-            <label for="f-email" data-i18n="contact.fEmail">E-posta Adresin</label>
-            <input type="email" id="f-email" required
+            <label for="f-email" data-i18n="contact.fEmail">E-posta Adresin *</label>
+            <input type="email" id="f-email" autocomplete="email" maxlength="254" required
                    data-i18n-attr="placeholder:contact.fEmailPh">
           </div>
         </div>
@@ -109,7 +109,7 @@
         </div>
 
         <div class="form-group">
-          <label for="f-message" data-i18n="contact.fMessage">Mesaj</label>
+          <label for="f-message" data-i18n="contact.fMessage">Mesaj *</label>
           <textarea id="f-message" required
                     data-i18n-attr="placeholder:contact.fMessagePh"></textarea>
         </div>
@@ -136,14 +136,13 @@
   <span data-i18n="footer.location">İstanbul, Türkiye</span>
 </footer>
 
-<script src="translations.js?v=261213b"></script>
+<script src="translations.js?v=261213c"></script>
 <script src="app.js"></script>
 
 <script>
   /* Page-specific: contact form (EmailJS) — feedback strings come from i18n */
   document.addEventListener('DOMContentLoaded', () => {
-    if (!window.emailjs) return;
-    emailjs.init({ publicKey: 'Im1B7IKY_i4gZ6x8g' });
+    window.emailjs?.init({ publicKey: 'Im1B7IKY_i4gZ6x8g' });
 
     const SERVICE_ID  = 'service_pmyc2yz';
     const TEMPLATE_ID = 'template_h4emx5s';
@@ -181,22 +180,40 @@
       const subject = document.getElementById('f-subject').value.trim() || 'Portfolio Contact';
       const message = document.getElementById('f-message').value.trim();
 
+      if (btn.disabled) return;
+      if (name.split(/\s+/u).filter(part => /\p{L}/u.test(part)).length < 2) {
+        showFeedback('error', '✕', t('contact.errName'));
+        document.getElementById('f-name').focus();
+        return;
+      }
       if (!EMAIL_RE.test(email)) {
         showFeedback('error', '✕', t('contact.errEmail'));
         document.getElementById('f-email').focus();
         return;
       }
 
+      if (!message) {
+        showFeedback('error', '✕', t('contact.errMessage'));
+        document.getElementById('f-message').focus();
+        return;
+      }
+      if (!window.emailjs) {
+        showFeedback('error', '✕', t('contact.errGeneric'));
+        return;
+      }
+      btn.disabled = true;
       btn.classList.add('loading');
 
       const fullMessage =
-        'From: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'Subject: ' + subject + '\n' +
+        'Ad Soyad: ' + name + '\n' +
+        'E-posta: ' + email + '\n' +
+        'Konu: ' + subject + '\n' +
         '─────────────────────\n' +
         message;
 
       emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        name, email, title: subject,
+        user_name: name, user_email: email,
         from_name:  name,
         from_email: email,
         subject,
@@ -211,7 +228,7 @@
         const detail = err && err.text ? ' (' + err.text + ')' : '';
         showFeedback('error', '✕', t('contact.errGeneric') + detail);
       })
-      .finally(() => btn.classList.remove('loading'));
+      .finally(() => { btn.disabled = false; btn.classList.remove('loading'); });
     });
   });
 </script>
