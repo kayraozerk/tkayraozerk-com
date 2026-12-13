@@ -16,6 +16,7 @@ window.TRANSLATIONS = {
       services: "Hizmetler",
       cv: "CV",
       contact: "İletişim",
+      menu: "Menü",
       themeAria: "Temayı değiştir",
       langAria: "Dili değiştir"
     },
@@ -102,10 +103,8 @@ window.TRANSLATIONS = {
       sEducation: "Eğitim",
       sSkills: "Teknik Yetkinlikler",
       sLanguages: "Diller",
-      sCerts: "Sertifikalar ve Etkinlikler",
       lvlAdvanced: "İleri",
       lvlIntermediate: "Orta",
-      lvlFamiliar: "Aşina",
       langTr: "Türkçe", langTrLvl: "Anadil",
       langEn: "İngilizce", langEnLvl: "İleri",
       langDe: "Almanca", langDeLvl: "Başlangıç",
@@ -161,12 +160,6 @@ window.TRANSLATIONS = {
       ed1Date: "Eyl 2021 – Haz 2025",
       ed2Title: "İstek Bilge Kağan Lisesi",
       ed2Date: "Eyl 2017 – Haz 2021",
-      cert1: "Sabancı Üniversitesi PURE Araştırma Sertifikası – \"Expect More Remember Less\" (2024–2025)",
-      cert2: "Sabancı Üniversitesi Yelken Kulübü – 2★ İleri Yelkenci (2023–2024)",
-      cert3: "Sabancı Üniversitesi Yelken Kulübü – 1★ Başlangıç Yelkencisi (2023–2024)",
-      cert4: "Yeditepe Üniversitesi Yarı-Açık Münazara Turnuvası – Finalist (2022)",
-      cert5: "Sabancı Üniversitesi Sivil Katılım Projesi – Hayvan Barınağı ve Sahil Temizliği (2021–2022)",
-      cert6: "İstek Bilge Kağan Münazara Kulübü – Başkan (2019–2020)"
     },
     contact: {
       label: "İletişime Geçelim",
@@ -215,6 +208,7 @@ window.TRANSLATIONS = {
       services: "Services",
       cv: "CV",
       contact: "Contact",
+      menu: "Menu",
       themeAria: "Toggle theme",
       langAria: "Select language"
     },
@@ -301,10 +295,8 @@ window.TRANSLATIONS = {
       sEducation: "Education",
       sSkills: "Technical Skills",
       sLanguages: "Languages",
-      sCerts: "Certifications & Activities",
       lvlAdvanced: "Advanced",
       lvlIntermediate: "Intermediate",
-      lvlFamiliar: "Familiar",
       langTr: "Turkish", langTrLvl: "Native",
       langEn: "English", langEnLvl: "Advanced",
       langDe: "German", langDeLvl: "Beginner",
@@ -360,12 +352,6 @@ window.TRANSLATIONS = {
       ed1Date: "Sep 2021 – Jun 2025",
       ed2Title: "İstek Bilge Kağan High School",
       ed2Date: "Sep 2017 – Jun 2021",
-      cert1: "Sabancı University PURE Research Certificate – \"Expect More Remember Less\" (2024–2025)",
-      cert2: "Sabancı University Sailing Club – 2★ Advanced Sailor (2023–2024)",
-      cert3: "Sabancı University Sailing Club – 1★ Beginner Sailor (2023–2024)",
-      cert4: "Yeditepe University Semi-Open Debate Tournament – Finalist (2022)",
-      cert5: "Sabancı University Civic Involvement Project – Animal Shelter & Coastal Cleaning (2021–2022)",
-      cert6: "İstek Bilge Kağan Debate Club – President (2019–2020)"
     },
     contact: {
       label: "Let's Connect",

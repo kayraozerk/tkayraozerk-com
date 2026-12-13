@@ -166,9 +166,11 @@ nav {
 .nav-hamburger {
   display: none;
   flex-direction: column;
-  justify-content: space-between;
-  width: 22px;
-  height: 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   cursor: pointer;
@@ -177,6 +179,7 @@ nav {
 }
 .nav-hamburger span {
   display: block;
+  max-width: 22px;
   height: 2px;
   width: 100%;
   background: var(--text-bright);
@@ -251,20 +254,29 @@ nav.open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-
 
 /* ─── THEME TOGGLE ─── */
 .theme-toggle {
+  width: 60px;
+  height: 44px;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  border-radius: inherit;
   background: var(--bg2);
   border: 1px solid var(--border);
-  width: 60px; height: 30px;
-  border-radius: 30px;
-  position: relative;
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-out);
-  transform: translate(var(--mx, 0), var(--my, 0));
 }
-.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:hover::before { border-color: var(--accent); }
+[data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
 .theme-toggle .toggle-slider {
   position: absolute;
-  top: 3px; left: 3px;
+  top: 50%;
+  margin-top: -11px;
+  left: 4px;
   width: 22px; height: 22px;
   background: var(--accent);
   border-radius: 50%;
@@ -337,6 +349,9 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
   transform: translateY(0);
 }
 .lang-option {
+  width: 100%;
+  border: 0;
+  background: transparent;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -361,6 +376,7 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
 
 /* ─── PAGE WRAPPER ─── */
 .page {
+  overflow-x: clip;
   min-height: 100vh;
   padding-top: 80px;
   position: relative;
@@ -383,8 +399,8 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
 ::view-transition-new(root) { animation-name: vtNewClip; }
 @keyframes vtOldFade { to { opacity: 0; } }
 @keyframes vtNewClip {
-  from { clip-path: circle(0% at calc(100% - 3rem) 1.7rem); }
-  to   { clip-path: circle(160% at calc(100% - 3rem) 1.7rem); }
+  from { clip-path: circle(0% at var(--theme-origin, 95% 4%)); }
+  to   { clip-path: circle(160% at var(--theme-origin, 95% 4%)); }
 }
 
 /* ─── SPLASH SCREEN ─── */
@@ -397,7 +413,7 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: opacity 0.9s var(--ease-out), visibility 0.9s var(--ease-out);
+  transition: opacity 0.18s var(--ease-out), visibility 0.18s var(--ease-out);
 }
 .splash.hidden {
   opacity: 0;
@@ -430,7 +446,7 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
   text-transform: uppercase;
   color: var(--text);
   opacity: 0;
-  animation: splashFadeUp 0.8s var(--ease-out) 0.85s forwards;
+  animation: splashFadeUp 0.5s var(--ease-out) 0.35s forwards;
 }
 .splash-tagline {
   font-family: var(--font-mono);
@@ -438,7 +454,7 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
   color: var(--text-dim);
   letter-spacing: 0.2em;
   opacity: 0;
-  animation: splashFadeUp 0.8s var(--ease-out) 1.2s forwards;
+  animation: splashFadeUp 0.5s var(--ease-out) 0.55s forwards;
 }
 .splash-hint {
   font-family: var(--font-mono);
@@ -448,7 +464,7 @@ html[data-theme="light"] .theme-toggle .toggle-slider {
   text-transform: uppercase;
   opacity: 0;
   margin-top: 2.5rem;
-  animation: splashFadeUp 0.6s var(--ease-out) 2.4s forwards;
+  animation: splashFadeUp 0.4s var(--ease-out) 0.75s forwards;
 }
 .splash-hint::before { content: '— '; }
 .splash-hint::after  { content: ' —'; }
@@ -1289,29 +1305,6 @@ html[data-theme="dark"] .video-thumb::before {
   color: var(--accent3);
   background: rgba(91,75,166,0.06);
 }
-.skill-tag.familiar {
-  border-color: var(--border-mid);
-  color: var(--text-dim);
-  background: transparent;
-}
-
-.cert-list { display: grid; gap: 0.5rem; }
-.cert-item {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-size: 0.83rem;
-  color: var(--text);
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border-soft);
-}
-.cert-item:last-child { border-bottom: none; }
-.cert-item::before {
-  content: '▸';
-  color: var(--accent);
-  font-size: 0.6rem;
-}
-
 .lang-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .lang-item {
   display: flex;
@@ -1633,120 +1626,93 @@ html.theme-switching .form-group textarea {
 
 /* ─── MOBILE HAMBURGER (≤768px) ─── */
 @media (max-width: 768px) {
-  nav {
-    padding: 0.9rem 1.2rem;
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
-
-  .nav-hamburger { display: flex; }
-
-  .nav-right {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    overflow: hidden;
-    max-height: 0;
+  nav { padding: 12px 5vw; }
+  .nav-hamburger { display: flex; margin-right: -11px; }
+  nav::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.30);
+    pointer-events: none;
     opacity: 0;
-    pointer-events: none;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-top: 1px solid transparent;
-    transition: max-height 0.4s var(--ease-out), opacity 0.3s, border-color 0.3s, padding 0.35s;
+    transition: opacity 180ms;
   }
-
+  nav.open::before { opacity: 1; pointer-events: auto; }
+  .nav-right {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 5vw max(18px, env(safe-area-inset-bottom));
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    border-block: 1px solid var(--border);
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow-card);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 180ms, transform 220ms var(--ease-out), visibility 220ms;
+  }
   nav.open .nav-right {
-    max-height: 600px;
+    visibility: visible;
     opacity: 1;
-    pointer-events: auto;
-    border-top-color: var(--border-soft);
-    padding-top: 0.75rem;
-    padding-bottom: 1rem;
-    margin-top: 0.6rem;
+    transform: none;
   }
-
-  .nav-links {
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
-    margin-bottom: 0.75rem;
-  }
-
+  .nav-links { grid-column: 1 / -1; flex-direction: column; gap: 2px; }
   .nav-links a {
-    display: block;
-    padding: 0.7rem 0;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    border-bottom: 1px solid var(--border-soft);
-    text-align: left;
-  }
-
-  .nav-links a::after { display: none; }
-
-  .nav-right > .lang-switcher,
-  .nav-right > .theme-toggle { flex-shrink: 0; }
-
-  .nav-right > :last-child { margin-left: 0; }
-
-  /* row for lang + theme at the bottom of dropdown */
-  .nav-right > .lang-switcher { order: 2; }
-  .nav-right > .theme-toggle  { order: 3; margin-top: 0.5rem; }
-  .nav-right > .nav-links     { order: 1; }
-
-  /* ── Mobile lang-switcher: vertical accordion, no absolute positioning ── */
-  .lang-switcher {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: var(--text);
   }
-
-  .lang-trigger {
-    width: 100%;
-    justify-content: space-between;
-    border-radius: 6px;
-    box-sizing: border-box;
-  }
-
-  .lang-menu {
+  .nav-links a.active { color: var(--accent); background: var(--accent-faint); }
+  .nav-links a.active::after {
     position: static;
-    width: 100%;
-    min-width: unset;
-    right: auto;
-    top: auto;
-    /* Zero out all box-model properties that produce a visible ghost outline
-       when the element is collapsed. Restored via .lang-switcher.open below. */
-    margin-top: 0;
-    border: none;
-    padding: 0;
-    min-height: 0;
-    box-shadow: none;
-    border-radius: 6px;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    /* Override desktop opacity/transform reveal with max-height accordion */
-    opacity: 1;
-    pointer-events: none;
-    transform: none;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s var(--ease-out);
+    margin-left: auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
   }
-
+  .lang-switcher { display: block; }
+  .lang-trigger { font-size: 0.8rem; width: 100%; min-height: 44px; border-radius: 12px; }
+  .lang-caret { margin-left: auto; }
+  .lang-menu { display: none; }
   .lang-switcher.open .lang-menu {
-    max-height: 200px;
-    pointer-events: auto;
-    transform: none;
-    /* Restore visual styling once the menu actually opens */
-    border: 1px solid var(--border);
-    padding: 0.4rem;
-    margin-top: 0.35rem;
+    position: static;
+    display: flex;
+    margin-top: 6px;
+    min-width: 0;
+    padding: 2px;
+    box-shadow: none;
+    border-radius: 12px;
   }
+  .lang-menu li { flex: 1; }
+  .lang-option { font-size: 0.8rem; min-height: 44px; gap: 4px; padding: 6px; justify-content: center; }
+  .lang-option.active::after { margin-left: 0; }
 }
+nav :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+nav .lang-menu { border-radius: 12px; }
+nav .lang-option { border-radius: 8px; }
+nav .lang-trigger, nav .lang-option, .nav-links a:not(.active) { color: var(--text); }
+nav .lang-option.active { color: var(--accent); }
+#klinik { scroll-margin-top: 6rem; }
 
 /* ─── REDUCED MOTION ─── */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  nav, nav::before, nav *, nav *::after, .splash, .page { transition: none !important; animation: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
   .floating-badge,
   .orb-blob { animation: none; }
@@ -1763,8 +1729,6 @@ html.theme-switching .form-group textarea {
   html { touch-action: pan-y pinch-zoom; }
   .page { overflow-wrap: anywhere; }
   .reveal-left:not(.visible), .reveal-right:not(.visible) { transform: translateY(16px); }
-  nav { max-height: 100dvh; overflow-y: auto; }
-  .lang-trigger, .nav-hamburger, .theme-toggle { min-height: 44px; }
   .hero, .contact-container, .showcase-inner { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: auto; gap: 2rem; }
   .profile-stack { width: min(100%, 320px); height: auto; aspect-ratio: 16 / 19; }

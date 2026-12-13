@@ -31,6 +31,8 @@
       const root = document.documentElement;
       // Use the View Transitions API when available for a circular reveal.
       if (animate && document.startViewTransition && !prefersReducedMotion()) {
+        const rect = $('.theme-toggle').getBoundingClientRect();
+        root.style.setProperty('--theme-origin', (rect.left + rect.width / 2) + 'px ' + (rect.top + rect.height / 2) + 'px');
         document.startViewTransition(() => {
           root.setAttribute('data-theme', theme);
           this.syncToggle(theme);
@@ -50,8 +52,6 @@
       ls.set(this.KEY, theme);
     },
     syncToggle(theme) {
-      const slider = $('#toggle-slider');
-      if (slider) slider.textContent = theme === 'dark' ? '🌙' : '☀️';
       const btn = $('.theme-toggle');
       if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
     },
@@ -114,7 +114,11 @@
       });
 
       // mark active flag
-      $$('.lang-option').forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
+      $$('.lang-option').forEach(o => {
+        const active = o.dataset.lang === lang;
+        o.classList.toggle('active', active);
+        o.setAttribute('aria-pressed', String(active));
+      });
       const cur = $('.lang-current');
       if (cur) cur.textContent = lang.toUpperCase();
       const flag = $('.lang-current-flag');
@@ -130,17 +134,34 @@
       const menu   = $('.lang-menu', wrap);
       if (!button || !menu) return;
 
-      button.addEventListener('click', e => {
-        e.stopPropagation();
-        wrap.classList.toggle('open');
+      const setOpen = open => {
+        wrap.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+        menu.inert = !open;
+      };
+      setOpen(false);
+      button.addEventListener('click', () => setOpen(!wrap.classList.contains('open')));
+      document.addEventListener('click', e => {
+        if (!wrap.contains(e.target)) setOpen(false);
       });
-      document.addEventListener('click', () => wrap.classList.remove('open'));
+      wrap.addEventListener('focusout', e => {
+        if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) {
+          e.preventDefault();
+          setOpen(false);
+          button.focus();
+        }
+      });
+      $('nav').addEventListener('collapse', () => setOpen(false));
 
       $$('.lang-option', menu).forEach(opt => {
         opt.addEventListener('click', e => {
           e.stopPropagation();
           this.apply(opt.dataset.lang);
-          wrap.classList.remove('open');
+          setOpen(false);
+          button.focus();
         });
       });
     }
@@ -157,13 +178,17 @@
       const dismiss = () => {
         if (timer) { clearTimeout(timer); timer = null; }
         splash.classList.add('hidden');
-        sessionStorage.setItem('splashSeen', '1');
+        document.removeEventListener('keydown', dismiss);
+        try { sessionStorage.setItem('splashSeen', '1'); } catch {}
       };
-      if (sessionStorage.getItem('splashSeen')) {
-        splash.classList.add('hidden');
+      let seen = false;
+      try { seen = sessionStorage.getItem('splashSeen'); } catch {}
+      if (prefersReducedMotion() || seen) {
+        splash.remove();
       } else {
         splash.addEventListener('click', dismiss, { once: true });
-        timer = setTimeout(dismiss, 4200);
+        document.addEventListener('keydown', dismiss);
+        timer = setTimeout(dismiss, 1600);
       }
     }
   };
@@ -182,7 +207,7 @@
           <span class="orb-blob orb-blob--b"></span>
           <span class="orb-blob orb-blob--c"></span>`;
       }
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion() || matchMedia('(pointer: coarse)').matches) return;
 
       let tx = innerWidth / 2, ty = innerHeight / 2;
       let cx = tx, cy = ty;
@@ -223,7 +248,7 @@
   const Magnetic = {
     init() {
       if (prefersReducedMotion()) return;
-      $$('[data-magnetic], .btn-primary, .submit-btn, .cv-download-btn, .lang-trigger, .theme-toggle')
+      $$('[data-magnetic], .btn-primary, .submit-btn, .cv-download-btn')
         .forEach(el => {
           el.addEventListener('mousemove', e => {
             const r = el.getBoundingClientRect();
@@ -321,21 +346,30 @@
       const btn = $('.nav-hamburger');
       if (!nav || !btn) return;
 
-      const close = () => {
-        nav.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      };
-
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const open = nav.classList.toggle('open');
+      const mobile = matchMedia('(max-width: 768px)');
+      const panel = $('.nav-right', nav);
+      const setOpen = open => {
+        nav.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', String(open));
-      });
-
+        panel.inert = mobile.matches && !open;
+        if (!open) nav.dispatchEvent(new Event('collapse'));
+      };
+      const close = () => setOpen(false);
+      close();
+      mobile.addEventListener('change', close);
+      btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
       document.addEventListener('click', e => {
-        if (!nav.contains(e.target)) close();
+        if ((e.target === nav || !nav.contains(e.target)) && nav.classList.contains('open')) close();
       });
-
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !e.defaultPrevented && nav.classList.contains('open')) {
+          close();
+          btn.focus();
+        }
+      });
+      nav.addEventListener('focusout', e => {
+        if (e.relatedTarget && !nav.contains(e.relatedTarget)) close();
+      });
       $$('.nav-links a').forEach(a => a.addEventListener('click', close));
     }
   };

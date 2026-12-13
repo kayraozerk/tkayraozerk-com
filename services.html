@@ -7,7 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<script>
+  try {
+    if (localStorage.getItem('tko-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch {}
+</script>
+<link rel="stylesheet" href="styles.css?v=261214">
 </head>
 <body data-title-key="meta.titleServices">
 
@@ -15,31 +20,36 @@
 
 <nav>
   <a href="index.html" class="nav-logo">T<span>K</span>Ö</a>
-  <button class="nav-hamburger" type="button" aria-label="Menü" aria-expanded="false">
+  <button class="nav-hamburger" type="button" aria-label="Menü" data-i18n-attr="aria-label:nav.menu" aria-controls="navigation" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
-  <div class="nav-right">
+  <div class="nav-right" id="navigation">
     <ul class="nav-links">
       <li><a href="index.html" data-i18n="nav.main">Anasayfa</a></li>
-      <li><a href="services.html" class="active" data-i18n="nav.services">Hizmetler</a></li>
+      <li><a href="services.html" class="active" aria-current="page" data-i18n="nav.services">Hizmetler</a></li>
       <li><a href="cv.html" data-i18n="nav.cv">CV</a></li>
       <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
     </ul>
 
     <div class="lang-switcher">
-      <button class="lang-trigger" type="button" data-i18n-attr="aria-label:nav.langAria" aria-haspopup="listbox">
+      <button class="lang-trigger" type="button" data-i18n-attr="aria-label:nav.langAria" aria-controls="languages" aria-expanded="false">
         <span class="lang-current-flag">🇹🇷</span>
         <span class="lang-current">TR</span>
         <span class="lang-caret">▾</span>
       </button>
-      <ul class="lang-menu" role="listbox">
-        <li class="lang-option active" role="option" data-lang="tr"><span class="flag">🇹🇷</span> TR</li>
-        <li class="lang-option" role="option" data-lang="en"><span class="flag">🇬🇧</span> EN</li>
+      <ul class="lang-menu" id="languages">
+        <li><button type="button" class="lang-option active" data-lang="tr"><span class="flag">🇹🇷</span> TR</button></li>
+        <li><button type="button" class="lang-option" data-lang="en"><span class="flag">🇬🇧</span> EN</button></li>
       </ul>
     </div>
 
     <button class="theme-toggle" type="button" data-i18n-attr="aria-label:nav.themeAria">
-      <span class="toggle-slider" id="toggle-slider">☀️</span>
+      <span class="toggle-slider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="moon" fill="currentColor" d="M20 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/>
+        </svg>
+      </span>
     </button>
   </div>
 </nav>
@@ -179,7 +189,7 @@
   <span data-i18n="footer.location">İstanbul, Türkiye</span>
 </footer>
 
-<script src="translations.js?v=261213b"></script>
-<script src="app.js"></script>
+<script src="translations.js?v=261214"></script>
+<script src="app.js?v=261214"></script>
 </body>
 </html>
