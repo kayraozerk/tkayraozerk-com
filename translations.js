@@ -16,13 +16,10 @@ window.TRANSLATIONS = {
       services: "Hizmetler",
       cv: "CV",
       contact: "İletişim",
+      skip: "İçeriğe geç",
       menu: "Menü",
       themeAria: "Temayı değiştir",
       langAria: "Dili değiştir"
-    },
-    splash: {
-      tagline: "Mühendis · Geliştirici · Yaratıcı",
-      hint: "Devam etmek için bir yere tıkla"
     },
     hero: {
       tag: "Fikirleri gerçek değere dönüştürüyorum",
@@ -31,14 +28,7 @@ window.TRANSLATIONS = {
       ctaCv: "CV'mi İncele",
       ctaContact: "İletişime Geç",
       badge1: "⚡ Birlikte Üretelim",
-      badge2: "📍 İstanbul → Dünya",
-      typed: [
-        "Anlam taşıyan ürünler geliştiriyorum.",
-        "Mühendislik ve vizyon burada buluşuyor.",
-        "Yazdığım kodlar gerçek dünyayı çalıştırıyor.",
-        "Büyük fikirler kusursuz bir uygulamayı hak eder.",
-        "İstanbul'dan tüm dünyaya çalışıyorum."
-      ]
+      badge2: "📍 İstanbul → Dünya"
     },
     stats: {
       years: "Yıllık Yazılım Deneyimi",
@@ -91,6 +81,9 @@ window.TRANSLATIONS = {
       showcaseT3: "Sosyal Medya İçin",
       showcaseDesc: "Tanıtım filminde aynı anlatıcının farklı klinik ortamlarında nasıl göründüğünü izleyebilirsiniz.",
       showcaseDescDim: "Reels, gönderi, hikâye ve özel gün içeriklerini markanızın diline uygun hazırlıyorum.",
+      jump: "Klinik video örneklerine geç ↓",
+      clip1: "Diş bakımı · Animasyon",
+      clip2: "Yapay zekâ · Portre",
       showcaseCta: "İçerik teklifi iste",
       clinic: "Instagram hesabınızı hedeflerinize ve ihtiyaçlarınıza göre yönetiyorum. İçerik türlerini ve paylaşım sıklığını birlikte belirliyoruz.",
       guidance: "Kliniğinizin adını, branşınızı ve istediğiniz içerik sayısını yazın. Varsa Instagram hesabınızı ekleyin. Hasta bilgisi paylaşmayın. Talebinize e-postayla yanıt vereceğim."
@@ -183,6 +176,8 @@ window.TRANSLATIONS = {
       sendBtn: "Mesajı Gönder →",
       sendNote: "// Doğrudan iletilir — uygulama açılmaz",
       okMsg: "Mesajın bana ulaştı — kısa süre içinde sana geri döneceğim.",
+      next: "Yanıtımı burada belirttiğiniz e-posta adresine göndereceğim.",
+      clinicSubject: "Instagram / Reels · Klinik içerik teklifi",
       errName: "Lütfen adını ve soyadını birlikte yaz.",
       errMessage: "Lütfen mesajını yaz.",
       errEmail: "Lütfen geçerli bir e-posta adresi gir.",
@@ -208,13 +203,10 @@ window.TRANSLATIONS = {
       services: "Services",
       cv: "CV",
       contact: "Contact",
+      skip: "Skip to content",
       menu: "Menu",
       themeAria: "Toggle theme",
       langAria: "Select language"
-    },
-    splash: {
-      tagline: "Engineer · Builder · Creator",
-      hint: "click anywhere to enter"
     },
     hero: {
       tag: "Turning ideas into impact",
@@ -223,14 +215,7 @@ window.TRANSLATIONS = {
       ctaCv: "View My CV",
       ctaContact: "Get in Touch",
       badge1: "⚡ Let's Build Together",
-      badge2: "📍 Istanbul → World",
-      typed: [
-        "Building things that matter.",
-        "Where engineering meets vision.",
-        "Code that powers the real world.",
-        "Great ideas deserve great execution.",
-        "From Istanbul, for the world."
-      ]
+      badge2: "📍 Istanbul → World"
     },
     stats: {
       years: "Years Building Software",
@@ -283,6 +268,9 @@ window.TRANSLATIONS = {
       showcaseT3: "for Social Media",
       showcaseDesc: "Watch the same presenter appear in several clinical settings in this short film.",
       showcaseDescDim: "I create Reels, posts, Stories and special occasion content in your brand’s voice.",
+      jump: "View clinic video samples ↓",
+      clip1: "Dental care · Animation",
+      clip2: "AI · Portrait",
       showcaseCta: "Request a content quote",
       clinic: "I manage your Instagram account around your goals and needs. Together we decide what to share and how often.",
       guidance: "Include your clinic name, specialty and desired content volume. Add your Instagram handle if available. Please omit patient information. I will reply by email."
@@ -375,6 +363,8 @@ window.TRANSLATIONS = {
       sendBtn: "Send Message →",
       sendNote: "// Sent directly — no app opens",
       okMsg: "Message sent — I'll get back to you soon.",
+      next: "I’ll reply to the email address you enter below.",
+      clinicSubject: "Instagram / Reels · Clinic content quote",
       errName: "Please enter your first and last name.",
       errMessage: "Please enter your message.",
       errEmail: "Please enter a valid email address.",

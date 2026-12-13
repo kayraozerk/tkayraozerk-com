@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
    APP.JS — shared runtime for all pages
-   Handles: theme, i18n, splash, orb, reveal, magnetic micro-FX,
-            lazy video, smooth scroll polish.
+   Handles: theme, i18n, orb, reveal, magnetic micro-FX,
+            video playback, smooth scroll polish.
    No external dependencies. IIFE-scoped, exposes `window.App`.
    ──────────────────────────────────────────────────────────── */
 (() => {
@@ -73,7 +73,8 @@
     DEFAULT: 'tr',
     current: 'tr',
     init() {
-      this.current = ls.get(this.KEY, this.DEFAULT);
+      const preferred = navigator.language.startsWith('en') ? 'en' : this.DEFAULT;
+      this.current = ls.get(this.KEY, preferred);
       if (!window.TRANSLATIONS || !window.TRANSLATIONS[this.current]) this.current = this.DEFAULT;
       this.apply(this.current);
       this.buildDropdown();
@@ -168,32 +169,6 @@
   };
 
   /* ════════════════════════════════════════════════
-     3. SPLASH (only present on index.html)
-     ════════════════════════════════════════════════ */
-  const Splash = {
-    init() {
-      const splash = $('#splash');
-      if (!splash) return;
-      let timer = null;
-      const dismiss = () => {
-        if (timer) { clearTimeout(timer); timer = null; }
-        splash.classList.add('hidden');
-        document.removeEventListener('keydown', dismiss);
-        try { sessionStorage.setItem('splashSeen', '1'); } catch {}
-      };
-      let seen = false;
-      try { seen = sessionStorage.getItem('splashSeen'); } catch {}
-      if (prefersReducedMotion() || seen) {
-        splash.remove();
-      } else {
-        splash.addEventListener('click', dismiss, { once: true });
-        document.addEventListener('keydown', dismiss);
-        timer = setTimeout(dismiss, 1600);
-      }
-    }
-  };
-
-  /* ════════════════════════════════════════════════
      4. ORB — organic, multi-layer ambient field
      ════════════════════════════════════════════════ */
   const Orb = {
@@ -266,72 +241,21 @@
   };
 
   /* ════════════════════════════════════════════════
-     7. LAZY VIDEO — IntersectionObserver-driven
-     Replace src→data-src, only load when in view,
-     and pause off-screen to spare CPU.
+     7. Keep playback exclusive across native video controls.
      ════════════════════════════════════════════════ */
-  const LazyVideo = {
+  const Videos = {
     init() {
-      const vids = $$('video[data-src], video[data-lazy]');
-      if (!vids.length) return;
-
-      const load = (v) => {
-        const src = v.dataset.src || v.getAttribute('src');
-        if (!src) return;
-        if (!v.querySelector('source')) {
-          v.setAttribute('src', src);
-          v.setAttribute('preload', 'metadata');
-          v.load();
-        }
-        v.dataset.loaded = '1';
-      };
-
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          const v = e.target;
-          if (e.isIntersecting) {
-            if (!v.dataset.loaded) load(v);
-          } else {
-            // pause when fully off screen — no idle decoding
-            if (!v.paused) v.pause();
-          }
+      const videos = $$('video');
+      if (!videos.length) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) entry.target.pause();
         });
-      }, { rootMargin: '200px 0px', threshold: 0.05 });
-
-      vids.forEach(v => io.observe(v));
-    }
-  };
-
-  /* ════════════════════════════════════════════════
-     8. VIDEO CLICK — click-to-play/pause for .video-thumb
-     ════════════════════════════════════════════════ */
-  const VideoClick = {
-    init() {
-      $$('.video-thumb').forEach(thumb => {
-        const v = thumb.querySelector('video');
-        if (!v) return;
-
-        v.addEventListener('play',  () => thumb.classList.add('is-playing'));
-        v.addEventListener('pause', () => thumb.classList.remove('is-playing'));
-
-        const toggle = () => {
-          if (!v.getAttribute('src')) {
-            const dataSrc = v.dataset.src;
-            if (dataSrc) { v.setAttribute('src', dataSrc); v.load(); }
-          }
-          if (v.paused) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        };
-
-        thumb.addEventListener('click', toggle);
-        thumb.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggle();
-          }
+      });
+      videos.forEach(video => {
+        observer.observe(video);
+        video.addEventListener('play', () => {
+          videos.forEach(other => { if (other !== video) other.pause(); });
         });
       });
     }
@@ -381,12 +305,10 @@
     Theme.init();
     Theme.bind();
     I18n.init();
-    Splash.init();
     Orb.init();
     Reveal.init();
     Magnetic.init();
-    LazyVideo.init();
-    VideoClick.init();
+    Videos.init();
     Hamburger.init();
   };
 
@@ -396,5 +318,5 @@
     boot();
   }
 
-  window.App = { Theme, I18n, Reveal, LazyVideo, prefersReducedMotion };
+  window.App = { Theme, I18n, Reveal, Videos, prefersReducedMotion };
 })();
