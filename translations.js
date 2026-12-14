@@ -111,7 +111,7 @@ window.TRANSLATIONS = {
       sLanguages: "Diller",
       lvlAdvanced: "İleri",
       lvlIntermediate: "Orta",
-      langTr: "Türkçe", langTrLvl: "Anadil",
+      langTr: "Türkçe", langTrLvl: "Ana dil",
       langEn: "İngilizce", langEnLvl: "İleri",
       langDe: "Almanca", langDeLvl: "Başlangıç",
       e1Title: "Bilgisayar Mühendisi",

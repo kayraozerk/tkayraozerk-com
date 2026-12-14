@@ -2,20 +2,13 @@
   'use strict';
 
   const account = 'kayraozerk';
+  const hiddenRepositories = new Set(['leetcodes', 'clookbook', 'studytimemanager', 'studytimemanagerfrontend']);
   const list = document.getElementById('repo-list');
   const status = document.getElementById('repo-status');
   const summaries = new Map([
     ['tkayraozerk-com', [
       'Projelerimi, hizmetlerimi ve özgeçmişimi Türkçe ve İngilizce sunduğum kişisel web sitem.',
       'My bilingual portfolio with projects, services and a CV in Turkish and English.'
-    ]],
-    ['leetCodes', [
-      'LeetCode algoritma problemleri için yazdığım C++ çözümleri.',
-      'My C++ solutions to algorithm problems on LeetCode.'
-    ]],
-    ['ClookBook', [
-      'Kitaplarını ve okuma oturumlarını kaydederek okuma alışkanlıklarını takip edebileceğin bir web uygulaması.',
-      'A web app for tracking reading habits by logging books and reading sessions.'
     ]],
     ['ENS491-492', [
       'Sabancı Üniversitesi’nde öğrencilerin ve çalışanların öğretim ödülleri için aday gösterebildiği web uygulaması.',
@@ -24,10 +17,6 @@
     ['CS308-Project', [
       'Havayolu ekiplerinin uçuşları ve mürettebat görevlerini planladığı bir yönetim sistemi.',
       'A flight roster system for planning flights and assigning crew members.'
-    ]],
-    ['StudyTimeManager-Frontend', [
-      'Çalışma oturumlarını takip eden ve hatırlatmalar gönderen Android uygulamasının arayüzü.',
-      'An Android interface for tracking study sessions and receiving reminders.'
     ]],
     ['CS306-DBMS', [
       'Hastanelerin günlük işlemleri için MySQL tabanlı veritabanı tasarımı.',
@@ -74,6 +63,8 @@
         if (!Array.isArray(items)) throw new Error('Invalid repository list');
         for (const repo of items) {
           if (repo.private !== false || repo.size === 0 || repo.name.toLowerCase() === account) continue;
+          const normalizedName = repo.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (hiddenRepositories.has(normalizedName)) continue;
           results.set(repo.name, repo);
         }
         if (items.length < 100) break;
