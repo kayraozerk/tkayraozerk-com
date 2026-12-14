@@ -62,11 +62,9 @@ window.TRANSLATIONS = {
       job: "JobScout, iş ilanlarını adayın profiline göre sıralıyor.",
       receiptTitle: "Fiş işleme",
       receipt: "Telegram’dan gelen fiş fotoğraflarını muhasebe kayıtlarına dönüştüren bir sistem geliştirdim.",
-      pet: "Evcil hayvanların hareketlerini ve yaşamsal değerlerini izleyen akıllı bir tasma geliştirdim.",
-      eeg: "Bilişsel yük ile bellek arasındaki ilişkiyi araştırmak için 30 katılımcının EEG verilerini analiz ettim.",
       loading: "Projeler GitHub’dan yükleniyor…",
       empty: "Henüz yayımlanmış proje yok.",
-      error: "Projeler şu anda yüklenemiyor. GitHub profilime göz atabilirsiniz.",
+      featured: "Öne çıkan GitHub projeleri gösteriliyor.",
       open: "Projeyi GitHub’da incele"
     },
     services: {
@@ -262,11 +260,9 @@ window.TRANSLATIONS = {
       job: "JobScout ranks job listings based on a candidate’s profile.",
       receiptTitle: "Receipt processing",
       receipt: "I built a system that turns receipt photos sent via Telegram into accounting records.",
-      pet: "I built a smart collar that tracks pets’ movement and vital signs.",
-      eeg: "I analyzed EEG data from 30 participants to study the relationship between cognitive load and memory.",
       loading: "Loading projects from GitHub…",
       empty: "No projects published yet.",
-      error: "Projects are unavailable right now. You can still visit my GitHub profile.",
+      featured: "Showing featured GitHub projects.",
       open: "View project on GitHub"
     },
     services: {
