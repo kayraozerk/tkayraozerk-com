@@ -7,6 +7,7 @@ window.TRANSLATIONS = {
   tr: {
     meta: {
       titleMain: "Tankut Kayra Özerk — AI & Software Engineer",
+      titleProjects: "Projelerim — Tankut Kayra Özerk",
       titleServices: "Hizmetler — Tankut Kayra Özerk",
       titleCv: "CV — Tankut Kayra Özerk",
       titleContact: "İletişim — Tankut Kayra Özerk"
@@ -14,6 +15,7 @@ window.TRANSLATIONS = {
     nav: {
       main: "Anasayfa",
       services: "Hizmetler",
+      projects: "Projelerim",
       cv: "CV",
       contact: "İletişim",
       skip: "İçeriğe geç",
@@ -54,6 +56,19 @@ window.TRANSLATIONS = {
       label: "Anlar",
       title: "Klavyeden uzakta<br>geçen anlar."
     },
+    projects: {
+      publicTitle: "GitHub projeleri",
+      privateTitle: "Kodu kapalı çalışmalar",
+      job: "JobScout, iş ilanlarını adayın profiline göre sıralıyor.",
+      receiptTitle: "Fiş işleme",
+      receipt: "Telegram’dan gelen fiş fotoğraflarını muhasebe kayıtlarına dönüştüren bir sistem geliştirdim.",
+      pet: "Evcil hayvanların hareketlerini ve yaşamsal değerlerini izleyen akıllı bir tasma geliştirdim.",
+      eeg: "Bilişsel yük ile bellek arasındaki ilişkiyi araştırmak için 30 katılımcının EEG verilerini analiz ettim.",
+      loading: "Projeler GitHub’dan yükleniyor…",
+      empty: "Henüz yayımlanmış proje yok.",
+      error: "Projeler şu anda yüklenemiyor. GitHub profilime göz atabilirsiniz.",
+      open: "Projeyi GitHub’da incele"
+    },
     services: {
       apiAI: "API ile yapay zekâ entegrasyonu",
       rag: "Kişiye özel RAG",
@@ -68,8 +83,6 @@ window.TRANSLATIONS = {
       c1Body: "API üzerinden mevcut uygulamalarınıza yapay zekâ özellikleri ekliyorum. Size özel RAG sistemleriyle soruları belgelerinize dayanarak yanıtlayan ve kaynaklarını gösteren asistanlar geliştiriyorum.",
       c2Title: "Full-Stack Web Geliştirme",
       c2Body: "Uçtan uca web uygulamaları geliştiriyorum: RESTful API mimarisi, veritabanı tasarımı ve mobil uyumlu arayüzler. Binlerce kullanıcının aktif olarak kullandığı canlı sistemler teslim ettim.",
-      c3Title: "IoT Platform Geliştirme",
-      c3Body: "IoT veri platformlarının mimarisini kuruyor ve geliştiriyorum. Gerçek zamanlı sensör verisi toplama, ilişkisel veritabanı tasarımı ve donanımı buluta bağlayan API katmanları üzerinde çalışıyorum. Ölçeklenebilirliği ve güvenilirliği temel ilke olarak benimsiyorum.",
       c4Title: "LLM orkestrasyonu ve otomasyon",
       c4Body: "Her adım için uygun dil modelini ve aracı seçen iş akışları kuruyorum. n8n ile belge okuma, veri doğrulama ve insan onayı adımlarını birbirine bağlıyorum.",
       c5Title: "Veri Analizi ve Araştırma",
@@ -194,6 +207,7 @@ window.TRANSLATIONS = {
   en: {
     meta: {
       titleMain: "Tankut Kayra Özerk — AI & Software Engineer",
+      titleProjects: "My Projects — Tankut Kayra Özerk",
       titleServices: "Services — Tankut Kayra Özerk",
       titleCv: "CV — Tankut Kayra Özerk",
       titleContact: "Contact — Tankut Kayra Özerk"
@@ -201,6 +215,7 @@ window.TRANSLATIONS = {
     nav: {
       main: "Main",
       services: "Services",
+      projects: "My Projects",
       cv: "CV",
       contact: "Contact",
       skip: "Skip to content",
@@ -241,6 +256,19 @@ window.TRANSLATIONS = {
       label: "Glimpses",
       title: "A few moments<br>off the keyboard."
     },
+    projects: {
+      publicTitle: "GitHub projects",
+      privateTitle: "Closed-source work",
+      job: "JobScout ranks job listings based on a candidate’s profile.",
+      receiptTitle: "Receipt processing",
+      receipt: "I built a system that turns receipt photos sent via Telegram into accounting records.",
+      pet: "I built a smart collar that tracks pets’ movement and vital signs.",
+      eeg: "I analyzed EEG data from 30 participants to study the relationship between cognitive load and memory.",
+      loading: "Loading projects from GitHub…",
+      empty: "No projects published yet.",
+      error: "Projects are unavailable right now. You can still visit my GitHub profile.",
+      open: "View project on GitHub"
+    },
     services: {
       apiAI: "AI integration via APIs",
       rag: "Custom RAG",
@@ -255,8 +283,6 @@ window.TRANSLATIONS = {
       c1Body: "I integrate AI into existing apps through APIs. I build custom retrieval-augmented generation (RAG) systems that answer questions using your documents and cite their sources.",
       c2Title: "Full-Stack Web Development",
       c2Body: "End-to-end web application development. RESTful API architecture, database design, and responsive frontends. Delivered production systems used by thousands of real users.",
-      c3Title: "IoT Platform Development",
-      c3Body: "Architecture and development of IoT data platforms. Real-time sensor event ingestion, relational database design, and API layers connecting hardware to cloud. Built for scale and reliability.",
       c4Title: "LLM orchestration and automation",
       c4Body: "I design workflows that select the right language model and tool for each step. I use n8n to connect document extraction, data validation and human review.",
       c5Title: "Data Analysis & Research",

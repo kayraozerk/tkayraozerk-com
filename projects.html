@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projelerim — Tankut Kayra Özerk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  try {
+    if (localStorage.getItem('tko-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch {}
+</script>
+<link rel="stylesheet" href="styles.css?v=261214d">
+</head>
+<body data-title-key="meta.titleProjects">
+
+<div class="orb" id="orb"></div>
+
+<a href="#main" class="skip-link" data-i18n="nav.skip">İçeriğe geç</a>
+<nav>
+  <a href="index.html" class="nav-logo">T<span>K</span>Ö</a>
+  <button class="nav-hamburger" type="button" aria-label="Menü" data-i18n-attr="aria-label:nav.menu" aria-controls="navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-right" id="navigation">
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.main">Anasayfa</a></li>
+      <li><a href="services.html?v=261214d" data-i18n="nav.services">Hizmetler</a></li>
+      <li><a href="projects.html" class="active" aria-current="page" data-i18n="nav.projects">Projelerim</a></li>
+      <li><a href="cv.html" data-i18n="nav.cv">CV</a></li>
+      <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
+    </ul>
+
+    <div class="lang-switcher">
+      <button class="lang-trigger" type="button" data-i18n-attr="aria-label:nav.langAria" aria-controls="languages" aria-expanded="false">
+        <span class="lang-current-flag">🇹🇷</span>
+        <span class="lang-current">TR</span>
+        <span class="lang-caret">▾</span>
+      </button>
+      <ul class="lang-menu" id="languages">
+        <li><button type="button" class="lang-option active" data-lang="tr"><span class="flag">🇹🇷</span> TR</button></li>
+        <li><button type="button" class="lang-option" data-lang="en"><span class="flag">🇬🇧</span> EN</button></li>
+      </ul>
+    </div>
+
+    <button class="theme-toggle" type="button" data-i18n-attr="aria-label:nav.themeAria">
+      <span class="toggle-slider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="moon" fill="currentColor" d="M20 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+</nav>
+
+<main class="page projects" id="main">
+  <header class="services-hero">
+    <h1 class="section-title" data-i18n="nav.projects">Projelerim</h1>
+  </header>
+  <section aria-labelledby="public-heading">
+    <div class="projects-heading">
+      <h2 id="public-heading" data-i18n="projects.publicTitle">GitHub projeleri</h2>
+      <a href="https://github.com/kayraozerk">@kayraozerk ↗</a>
+    </div>
+    <p id="repo-status" role="status"></p>
+    <div id="repo-list"></div>
+  </section>
+  <section aria-labelledby="private-heading">
+    <div class="projects-heading">
+      <h2 id="private-heading" data-i18n="projects.privateTitle">Kodu kapalı çalışmalar</h2>
+    </div>
+    <div class="private-projects">
+      <article>
+        <svg viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="17" y="29" width="72" height="50" rx="7" fill="var(--accent-faint)"/>
+          <path d="M40 29v-6q0-5 5-5h16q5 0 5 5v6M17 45q32 15 72 0"/>
+          <rect x="47" y="49" width="12" height="9" rx="2" fill="var(--bg)"/>
+          <path d="M92 76l14 14" stroke-width="6"/>
+          <circle cx="80" cy="64" r="18" fill="var(--bg)"/>
+          <path d="M72 64l6 6 10-12"/>
+        </svg>
+        <div>
+          <h3>JobScout</h3>
+          <p data-i18n="projects.job">JobScout, iş ilanlarını adayın profiline göre sıralıyor.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M32 14l7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5v76l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5Z" fill="var(--accent-faint)"/>
+          <path d="M43 33h18m11 0h5M43 43h12m17 0h5M43 53h15m14 0h5M43 70h6m14 0h14"/>
+          <path d="M21 61h78" stroke-width="3"/>
+          <path d="M23 36v-9h5m64 0h5v9M23 67v9h5m64 0h5v-9" opacity=".55"/>
+        </svg>
+        <div>
+          <h3 data-i18n="projects.receiptTitle">Fiş işleme</h3>
+          <p data-i18n="projects.receipt">Telegram’dan gelen fiş fotoğraflarını muhasebe kayıtlarına dönüştüren bir sistem geliştirdim.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="60" cy="44" rx="44" ry="21" fill="var(--accent-faint)"/>
+          <path d="M16 44v15a44 21 0 0 0 88 0V44M22 54v15m76-15v15"/>
+          <rect x="41" y="56" width="38" height="31" rx="9" fill="var(--bg)"/>
+          <path d="M47 72h6l4-9 6 17 4-8h6M51 40q9-9 18 0m-13 5q4-4 8 0"/>
+          <circle cx="60" cy="50" r="1" fill="currentColor"/>
+        </svg>
+        <div>
+          <h3>MyPet</h3>
+          <p data-i18n="projects.pet">Evcil hayvanların hareketlerini ve yaşamsal değerlerini izleyen akıllı bir tasma geliştirdim.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M42 91v-9H31q-6 0-6-7V63l-9-3 11-18C27 5 93 2 93 45q0 14-13 28v18" fill="var(--accent-faint)"/>
+          <path d="M36 27l18 12 16-17 10 20-19 14-7-17" opacity=".55"/>
+          <g fill="var(--bg)"><circle cx="36" cy="27" r="4"/><circle cx="54" cy="39" r="4"/><circle cx="70" cy="22" r="4"/><circle cx="80" cy="42" r="4"/></g>
+          <path d="M42 66h8l6-10 6 21 6-14 5 3h10l6-8 6 13 6-5h9"/>
+        </svg>
+        <div>
+          <h3 lang="en">Expect More, Remember Less</h3>
+          <p data-i18n="projects.eeg">Bilişsel yük ile bellek arasındaki ilişkiyi araştırmak için 30 katılımcının EEG verilerini analiz ettim.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="footer.rights">© 2025 Tankut Kayra Özerk</span>
+  <span class="accent-text" data-i18n="footer.tagline">// Hassasiyetle inşa edildi</span>
+  <span data-i18n="footer.location">İstanbul, Türkiye</span>
+</footer>
+
+<script src="translations.js?v=261214d"></script>
+<script src="app.js?v=261214d"></script>
+<script src="projects.js?v=261214d"></script>
+</body>
+</html>
