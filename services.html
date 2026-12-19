@@ -13,7 +13,7 @@
     if (localStorage.getItem('tko-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
   } catch {}
 </script>
-<link rel="stylesheet" href="styles.css?v=261214e">
+<link rel="stylesheet" href="styles.css?v=261219a">
 </head>
 <body data-title-key="meta.titleServices">
 
@@ -28,7 +28,8 @@
   <div class="nav-right" id="navigation">
     <ul class="nav-links">
       <li><a href="index.html" data-i18n="nav.main">Anasayfa</a></li>
-      <li><a href="services.html?v=261214e" class="active" aria-current="page" data-i18n="nav.services">Hizmetler</a></li>
+      <li><a href="services.html?v=261219a" class="active" aria-current="page" data-i18n="nav.services">Hizmetler</a></li>
+      <li><a href="sosyal-medya.html" data-i18n="nav.social">Sosyal Medya</a></li>
       <li><a href="projects.html?v=261214f" data-i18n="nav.projects">Projelerim</a></li>
       <li><a href="cv.html" data-i18n="nav.cv">CV</a></li>
       <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
@@ -151,7 +152,10 @@
         <p class="showcase-desc" data-i18n="services.showcaseDesc"></p>
         <p class="showcase-desc dim" data-i18n="services.showcaseDescDim"></p>
         <p class="showcase-desc" data-i18n="services.clinic">Instagram hesabınızı hedeflerinize ve ihtiyaçlarınıza göre yönetiyorum. İçerik türlerini ve paylaşım sıklığını birlikte belirliyoruz.</p>
-        <a href="contact.html?service=clinic#contact-form" class="btn-primary" data-i18n="services.showcaseCta">İçerik teklifi iste</a>
+        <div class="showcase-actions">
+          <a href="contact.html?service=clinic#contact-form" class="btn-primary" data-i18n="services.showcaseCta">İçerik teklifi iste</a>
+          <a href="sosyal-medya.html" class="clinic-link" data-i18n="services.socialLink">Paketleri ve örnekleri gör →</a>
+        </div>
       </div>
       <div class="video-grid">
         <video controls playsinline preload="none" poster="contents/videos/klinik.jpg" src="contents/videos/klinik.mp4" aria-label="Klinik tanıtım filmi / Clinic showreel" style="grid-column:1/-1;width:100%;max-width:290px;justify-self:center;aspect-ratio:9/16;border-radius:16px;position:relative;z-index:1"></video>
@@ -177,7 +181,7 @@
   <span data-i18n="footer.location">İstanbul, Türkiye</span>
 </footer>
 
-<script src="translations.js?v=261214f"></script>
+<script src="translations.js?v=261219a"></script>
 <script src="app.js?v=261214d"></script>
 </body>
 </html>
