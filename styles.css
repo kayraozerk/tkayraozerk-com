@@ -1716,13 +1716,45 @@ nav .lang-option.active { color: var(--accent); }
 .repo-meta { display: block; margin-bottom: .85rem; }
 .projects p { font-size: .92rem; line-height: 1.65; }
 .private-projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); gap: 2rem; }
-.private-projects article { display: flex; align-items: flex-start; gap: 1rem; }
-.private-projects svg {
+.private-projects article, .repo-card-content { display: flex; align-items: flex-start; gap: 1rem; }
+.repo-card-content > div { min-width: 0; }
+.project-visual {
   flex: none;
   width: clamp(68px, 19vw, 116px);
   background: var(--accent-faint);
   color: var(--accent);
   border-radius: 14px;
+}
+.repo-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 120 / 104;
+}
+.repo-visual img {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain;
+}
+.repo-visual[data-logo="klipper-tr"] {
+  background: #12161f;
+  overflow: hidden;
+}
+.repo-visual[data-logo="klipper-tr"] img {
+  width: 128%;
+  justify-self: start;
+}
+.repo-visual[data-logo="tkayraozerk-com"] img {
+  width: 55%;
+  height: auto;
+  padding: 0;
+}
+.repo-icon::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: var(--repo-icon) center / contain no-repeat;
 }
 @media (min-width: 769px) and (max-width: 1024px) {
   .nav-links a { padding-inline: .55rem; letter-spacing: .08em; }

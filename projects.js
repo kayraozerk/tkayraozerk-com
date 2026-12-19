@@ -11,20 +11,29 @@
   const status = document.getElementById('repo-status');
   const featured = new Map([
     ['tkayraozerk-com', {
+      logo: 'tkayraozerk-com.svg',
       tr: ['tkayraozerk-com', 'Projelerimi, hizmetlerimi ve özgeçmişimi Türkçe ve İngilizce sunduğum kişisel web sitem.'],
       en: ['tkayraozerk-com', 'My bilingual portfolio with projects, services and a CV in Turkish and English.']
     }],
     ['ENS491-492', {
+      logo: 'sabanci-university.png',
       tr: ['Teaching Awards', 'Sabancı Üniversitesi’nde öğrencilerin ve çalışanların öğretim ödülleri için aday gösterebildiği web uygulaması.'],
       en: ['Teaching Awards', 'A web app for Sabancı University students and staff to nominate faculty for teaching awards.']
     }],
     ['CS308-Project', {
+      icon: 'flight-rooster.svg',
       tr: ['Flight Rooster', 'Havayolu ekiplerinin uçuşları ve mürettebat görevlerini planladığı bir yönetim sistemi.'],
       en: ['Flight Rooster', 'A flight roster system for planning flights and assigning crew members.']
     }],
     ['CS306-DBMS', {
+      icon: 'hospitaldb.svg',
       tr: ['HospitalDB', 'Hastanelerin günlük işlemleri için MySQL tabanlı veritabanı tasarımı.'],
       en: ['HospitalDB', 'A MySQL database design for daily hospital operations.']
+    }],
+    ['klipper-tr', {
+      logo: 'klipper.svg',
+      tr: ['Klipper', 'Uzun Türkçe kayıtları çevrimdışı olarak altyazılı dikey kliplere dönüştüren masaüstü uygulaması.'],
+      en: ['Klipper', 'A desktop app that turns long Turkish recordings into captioned vertical clips offline.']
     }]
   ]);
 
@@ -43,11 +52,34 @@
       meta.className = 'repo-meta';
       meta.textContent = [repo.language || 'GitHub', repo.fork && 'Fork'].filter(Boolean).join(' · ');
       const heading = document.createElement('h3');
-      const [title, description] = featured.get(repo.name)?.[lang] || [];
+      const project = featured.get(repo.name);
+      const [title, description] = project?.[lang] || [];
       heading.textContent = title || repo.name;
       const summary = document.createElement('p');
       summary.textContent = description || repo.description || labels.open;
-      card.append(meta, heading, summary);
+      if (project?.logo || project?.icon) {
+        const content = document.createElement('div');
+        content.className = 'repo-card-content';
+        const visual = document.createElement('span');
+        visual.className = 'project-visual repo-visual';
+        visual.setAttribute('aria-hidden', 'true');
+        if (project.logo) {
+          visual.dataset.logo = repo.name;
+          const image = document.createElement('img');
+          image.src = 'contents/logos/' + project.logo;
+          image.alt = '';
+          visual.append(image);
+        } else {
+          visual.classList.add('repo-icon');
+          visual.style.setProperty('--repo-icon', 'url("contents/logos/' + project.icon + '")');
+        }
+        const copy = document.createElement('div');
+        copy.append(meta, heading, summary);
+        content.append(visual, copy);
+        card.append(content);
+      } else {
+        card.append(meta, heading, summary);
+      }
       return card;
     }));
   }
